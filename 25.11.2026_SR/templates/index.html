@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}
+Главная — Список покупок
+{% endblock %}
+
+{% block content %}
+
+<h2>Что купить</h2>
+
+{% if items %}
+
+    {% for item in items %}
+        <div>
+            <h3>{{ item.name }}</h3>
+            <p>Количество: {{ item.quantity }}</p>
+            <a href="{{ url_for('detail', item_id=item.id) }}">Подробнее</a>
+        </div>
+        <hr>
+    {% endfor %}
+
+{% else %}
+    <p>Список покупок пуст.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+Добавить товар
+{% endblock %}
+
+{% block content %}
+
+<h2>Новый товар</h2>
+
+{% if errors %}
+    {% for error in errors %}
+        <p>{{ error }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="POST">
+
+    <p>
+        <label>Название товара</label>
+        <input type="text" name="name" value="{{ name|default('') }}">
+    </p>
+
+    <p>
+        <label>Количество</label>
+        <input type="text" name="quantity" value="{{ quantity|default('') }}">
+    </p>
+
+    <button type="submit">Сохранить</button>
+
+</form>
+
+{% endblock %}
