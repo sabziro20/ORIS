@@ -1,26 +1,25 @@
 {% extends "base.html" %}
 
-{% block title %}
-Главная — Список покупок
-{% endblock %}
+{% block title %}Главная — Список покупок{% endblock %}
 
 {% block content %}
-
 <h2>Что купить</h2>
 
 {% if items %}
-
     {% for item in items %}
         <div>
             <h3>{{ item.name }}</h3>
             <p>Количество: {{ item.quantity }}</p>
-            <a href="{{ url_for('detail', item_id=item.id) }}">Подробнее</a>
+            <p>Категория: {{ item.category_name }}</p>
+            <a href="{{ url_for('detail', item_id=item.id) }}">Подробнее</a> |
+            <a href="{{ url_for('edit_item', item_id=item.id) }}">Редактировать</a>
+            <form method="POST" action="{{ url_for('delete_item', item_id=item.id) }}" style="display:inline;">
+                <button type="submit">Удалить</button>
+            </form>
         </div>
         <hr>
     {% endfor %}
-
 {% else %}
     <p>Список покупок пуст.</p>
 {% endif %}
-
 {% endblock %}

@@ -1,11 +1,8 @@
 {% extends "base.html" %}
 
-{% block title %}
-Добавить товар
-{% endblock %}
+{% block title %}Добавить товар{% endblock %}
 
 {% block content %}
-
 <h2>Новый товар</h2>
 
 {% if errors %}
@@ -15,19 +12,27 @@
 {% endif %}
 
 <form method="POST">
-
     <p>
-        <label>Название товара</label>
+        <label>Название товара</label><br>
         <input type="text" name="name" value="{{ name|default('') }}">
     </p>
 
     <p>
-        <label>Количество</label>
+        <label>Количество</label><br>
         <input type="text" name="quantity" value="{{ quantity|default('') }}">
     </p>
 
+    <p>
+        <label>Категория</label><br>
+        <select name="category_id">
+            {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if category_id|string == cat.id|string %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+
     <button type="submit">Сохранить</button>
-
 </form>
-
 {% endblock %}
