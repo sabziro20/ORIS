@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Создание поста{% endblock %}
+{% block body %}
+<h2>Создать пост:</h2>
+<form method="POST" action="{{ url_for('create') }}">
+    <p>
+        <label>Название: <input type="text" name="title" value="{{ values.title }}"></label>
+    </p>
+    <p>
+        <label>Категории: <select name="category">
+            {% for c in categories %}
+                <option value="{{ c }}" {% if values.category == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+        </label>
+    </p>
+    <p>
+        <label>Анонс:<br>
+            <textarea name="intro" rows="3" cols="40" placeholder="Краткое описание">{{ values.intro }}</textarea>
+        </label>
+    </p>
+    <p>
+            <label>Основной текст:<br>
+            <textarea name="text" rows="6" cols="40" placeholder="Текст поста">{{ values.text }}</textarea>
+        </label>
+    </p>
+    <button type="submit">Создать</button>
+</form>
+<div>
+    {% if errors %}
+        {% for e in errors %}
+            <p>{{e}}</p>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

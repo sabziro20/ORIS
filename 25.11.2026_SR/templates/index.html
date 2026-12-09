@@ -1,25 +1,38 @@
-{% extends "base.html" %}
-
-{% block title %}Главная — Список покупок{% endblock %}
-
-{% block content %}
-<h2>Что купить</h2>
-
-{% if items %}
-    {% for item in items %}
+{% extends 'base.html' %}
+{% block title %}Главная страница{% endblock %}
+{% block body %}
+<h1>Все посты</h1>
+<form method="GET" action="{{ url_for('index') }}">
+    <input type="text" name="q" value="{{q}}" placeholder="Поиск">
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for c in categories %}
+            <option value="{{c}}" {% if category == c %}selected{% endif %}>{{c}}</option>
+        {% endfor %}
+    </select>
+    <select name="sort">
+        <option value="new" {% if sort == 'new' %}selected{% endif %}>Сначала новые</option>
+        <option value="title" {% if sort == 'title' %}selected{% endif %}>По алфавиту</option>
+    </select>
+    <button type="submit">Применить</button>
+</form>
+{% if posts %}
+    <p>Найдено постов: {{posts | length}}</p>
+    {% for post in posts %}
         <div>
-            <h3>{{ item.name }}</h3>
-            <p>Количество: {{ item.quantity }}</p>
-            <p>Категория: {{ item.category_name }}</p>
-            <a href="{{ url_for('detail', item_id=item.id) }}">Подробнее</a> |
-            <a href="{{ url_for('edit_item', item_id=item.id) }}">Редактировать</a>
-            <form method="POST" action="{{ url_for('delete_item', item_id=item.id) }}" style="display:inline;">
-                <button type="submit">Удалить</button>
-            </form>
+            <h2>{{post.title}}</h2>
+            <p>Категория: {{post.category}}</p>
+            <p>Анонс: {{post.intro}}</p>
+            <a href="{{ url_for('detail', id=post.id) }}">Читать дальше</a>
+            {% if session.get("user_id") == post.user_id %}
+                <form method="POST" action="{{ url_for('delete', id=post.id) }}">
+                   <button type="submit">Удалить</button>
+                </form>
+                <a href="{{ url_for('edit', id=post.id) }}">Редактировать</a>
+            {% endif %}
         </div>
-        <hr>
     {% endfor %}
 {% else %}
-    <p>Список покупок пуст.</p>
+    <p>По вашему запросу ничего не найдено</p>
 {% endif %}
 {% endblock %}

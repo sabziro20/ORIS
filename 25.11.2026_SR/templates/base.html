@@ -2,23 +2,27 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Список покупок{% endblock %}</title>
+    <title>{% block title %}Мини-блог{% endblock %}</title>
 </head>
 <body>
-
-    <header>
-        <h1>Список покупок</h1>
+    {% if session.get("user_id") %}
+        <span>Привет, {{ session.get("username") }}</span>
+        <a href="{{ url_for('logout') }}">Выйти</a>
+    {% else %}
+        <a href="{{ url_for('login') }}">Войти</a>
+        <a href="{{ url_for('register') }}">Регистрация</a>
+    {% endif %}
+    <div>
         <nav>
-            <a href="{{ url_for('index') }}">Главная</a> |
-            <a href="{{ url_for('add_item') }}">Добавить товар</a>
+            <a href="{{ url_for('index') }}">Главная</a>
+            {% if session.get("user_id") %}
+                <a href="{{ url_for('create') }}">Написать пост</a>
+            {% endif %}
         </nav>
-    </header>
-
-    <hr>
-
-    <main>
-        {% block content %}{% endblock %}
-    </main>
-
+    </div>
+    {% for message in get_flashed_messages()%}
+        <div>{{ message }}</div>
+    {% endfor %}
+    {% block body %}{% endblock %}
 </body>
 </html>

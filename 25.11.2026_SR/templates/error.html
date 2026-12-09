@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Ошибка{% endblock %}
+{% block body %}
+<h2>{{message or "404: Страница не найдена"}}</h2>
+<a href="{{ url_for('index') }}">На главную</a>
+{% endblock %}

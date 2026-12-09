@@ -1,40 +1,31 @@
-{% extends "base.html" %}
-
-{% block title %}Редактировать товар{% endblock %}
-
-{% block content %}
-<h2>Редактировать: {{ item.name }}</h2>
-
+{% extends 'base.html' %}
+{% block title %}Пост{% endblock %}
+{% block body %}
+<h1>Редактор поста:</h1>
+<form method="POST" action="{{ url_for('edit', id = post.id) }}">
+    <p>
+        <label>Название: <input name="title" value="{{ post.title }}"></label>
+    </p>
+    <p>
+        <label>Категория: <select name="category">
+            {% for c in categories %}
+                <option value="{{ c }}" {% if post.category == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select></label>
+    </p>
+    <p>
+        <label>Анонс:<br>
+            <textarea name="intro" rows="3" cols="40" placeholder="Краткое описание">{{ post.intro }}</textarea></label>
+    </p>
+    <p>
+        <label>Основной текст:<br>
+            <textarea name="text" rows="6" cols="40" placeholder="Текст поста">{{ post.text }}</textarea></label>
+    </p>
+    <button type="submit">Сохранить</button>
+</form>
 {% if errors %}
-    {% for error in errors %}
-        <p>{{ error }}</p>
+    {% for e in errors %}
+        <p>{{e}}</p>
     {% endfor %}
 {% endif %}
-
-<form method="POST">
-    <p>
-        <label>Название товара</label><br>
-        <input type="text" name="name" value="{{ name }}">
-    </p>
-
-    <p>
-        <label>Количество</label><br>
-        <input type="text" name="quantity" value="{{ quantity }}">
-    </p>
-
-    <p>
-        <label>Категория</label><br>
-        <select name="category_id">
-            {% for cat in categories %}
-                <option value="{{ cat.id }}" {% if category_id == cat.id %}selected{% endif %}>
-                    {{ cat.name }}
-                </option>
-            {% endfor %}
-        </select>
-    </p>
-
-    <button type="submit">Сохранить изменения</button>
-</form>
-
-<p><a href="{{ url_for('detail', item_id=item.id) }}">Отмена</a></p>
 {% endblock %}
